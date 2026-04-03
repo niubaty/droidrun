@@ -106,3 +106,6 @@ class ResultEvent(StopEvent):
     reason: str
     steps: int
     structured_output: Optional[BaseModel] = None
+
+    def __str__(self):
+        return f'ResultEvent(success={self.success}, reason={self.reason}, steps={self.steps})'

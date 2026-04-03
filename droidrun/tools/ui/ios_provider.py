@@ -33,6 +33,11 @@ _INTERACTIVE_TYPES = {
     "Stepper",
     "Picker",
     "Link",
+    "StaticText",
+    "Image",
+    "CollectionView",
+    "Keyboard",
+    "Key"
 }
 
 _COORD_RE = re.compile(r"\{\{([0-9.]+),\s*([0-9.]+)\},\s*\{([0-9.]+),\s*([0-9.]+)\}\}")

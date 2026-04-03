@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import logging
 from typing import Any, Dict, List, Optional
-
+import shutil, os
 import httpx
 
 from droidrun.tools.driver.base import DeviceDriver
@@ -43,6 +43,7 @@ SYSTEM_BUNDLE_IDENTIFIERS = [
     "com.apple.reminders",
     "com.apple.shortcuts",
     "com.apple.webapp",
+    "com.easyplay.taptap.now"
 ]
 
 
@@ -149,6 +150,19 @@ class IOSDriver(DeviceDriver):
         return f"Failed to launch {package}: HTTP {resp.status_code}"
 
     async def get_apps(self, include_system: bool = True) -> List[Dict[str, str]]:
+        if shutil.which('ios'):
+            cmd = 'ios apps --list'
+            lines = os.popen(cmd).readlines()
+            bundles = []
+            for line in lines:
+                subs = line.split()
+                if len(subs) > 1:
+                    bundles.append({'package': subs[0], 'label': subs[1]})
+            if include_system:
+                for bid in SYSTEM_BUNDLE_IDENTIFIERS:
+                    bundles.append({'package': bid, 'label': bid})
+            return bundles
+
         # TODO: iOS portal has no app listing endpoint.
         # Returns bundle identifiers as both package and label.
         all_ids: set[str] = set(self.bundle_identifiers)
