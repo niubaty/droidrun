@@ -1,0 +1,12 @@
+FROM registry.tapsvc.com/public/python:3.12
+WORKDIR /app
+COPY . .
+RUN sed -i -E 's;(deb|security).debian.org;mirrors-ssl.aliyuncs.com;g' /etc/apt/sources.list.d/debian.sources && \
+    apt-get update && apt-get install -y apt-utils netcat-openbsd nmap android-tools-adb wget curl ffmpeg libsm6 libxext6 net-tools iputils-ping coreutils procps tcpdump vim && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+ENV PIP_INDEX_URL=https://nexus.tapsvc.com/repository/pypi/simple
+RUN pip install -e ./
+# ENV ADB_SERVER_SOCKET=tcp:host.docker.internal:5037
+# ENV ANDROID_ADB_SERVER_HOST=host.docker.internal
+# ENV ANDROID_ADB_SERVER_PORT=5037
+CMD ["python", "runios5.py"]

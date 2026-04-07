@@ -1,0 +1,19 @@
+include:
+  - project: sre/gitlab-ci-templates
+    ref: v1
+    file:
+      - /shared/build-and-push-image.yml
+      - /shared/deploy-kubefiles.yml
+
+stages:
+  - build
+
+build_runios:
+  stage: build
+  extends:
+    - .build-and-push-image
+  variables:
+    DOCKERFILE: ./Dockerfile.cloud
+    DOCKER_REGISTRY_NAMESPACE: tap-qa
+    DOCKER_REGISTRY_REPO: runios
+  when: manual
