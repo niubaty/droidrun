@@ -61,7 +61,7 @@ if __name__ == "__main__":
     user_info = os.getenv("USER_INFO")
     device = os.getenv("DEVICE_ID") or ''
     if user_info:
-        text = json.loads(user_info).get('', '')
+        text = json.loads(user_info).get('text', '')
 
     if len(sys.argv)>1:
         text = sys.argv[1]
